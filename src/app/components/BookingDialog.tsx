@@ -16,23 +16,27 @@ interface BookingDialogProps {
 
 export function BookingDialog({ open, onOpenChange }: BookingDialogProps) {
   const [date, setDate] = useState<Date>();
+  const [destination, setDestination] = useState<string>("");
+  const [travelers, setTravelers] = useState<string>("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle booking submission
     alert("Booking request submitted! We'll contact you shortly.");
     onOpenChange(false);
+    setDate(undefined);
+    setDestination("");
+    setTravelers("");
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+          <DialogTitle className="text-xl sm:text-2xl bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
             Book Your Adventure
           </DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-6 mt-4">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 mt-4">
           <div className="space-y-2">
             <Label htmlFor="name">Full Name</Label>
             <Input id="name" placeholder="John Doe" required />
@@ -45,12 +49,12 @@ export function BookingDialog({ open, onOpenChange }: BookingDialogProps) {
 
           <div className="space-y-2">
             <Label htmlFor="phone">Phone Number</Label>
-            <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" required />
+            <Input id="phone" type="tel" placeholder="8 777 777 7777" required />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="destination">Destination</Label>
-            <Select>
+            <Select value={destination} onValueChange={setDestination}>
               <SelectTrigger>
                 <SelectValue placeholder="Select a destination" />
               </SelectTrigger>
@@ -60,6 +64,7 @@ export function BookingDialog({ open, onOpenChange }: BookingDialogProps) {
                 <SelectItem value="rome">Rome Historic Tour</SelectItem>
                 <SelectItem value="safari">African Safari</SelectItem>
                 <SelectItem value="kyoto">Kyoto Cultural Experience</SelectItem>
+                <SelectItem value="patagonia">Patagonia Expedition</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -89,7 +94,7 @@ export function BookingDialog({ open, onOpenChange }: BookingDialogProps) {
 
           <div className="space-y-2">
             <Label htmlFor="travelers">Number of Travelers</Label>
-            <Select>
+            <Select value={travelers} onValueChange={setTravelers}>
               <SelectTrigger>
                 <SelectValue placeholder="Select number" />
               </SelectTrigger>

@@ -19,19 +19,19 @@ export function TourComparison({ tours, onRemove, onClose, onBook }: TourCompari
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 50 }}
-      className="fixed bottom-0 left-0 right-0 bg-white shadow-2xl border-t-2 border-cyan-500 z-50 max-h-[80vh] overflow-y-auto"
+      className="fixed bottom-0 left-0 right-0 bg-white shadow-2xl border-t-2 border-cyan-500 z-50 max-h-[85vh] sm:max-h-[80vh] overflow-y-auto"
     >
-      <div className="max-w-7xl mx-auto p-6">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl">Сравнение туров ({tours.length})</h2>
+      <div className="max-w-7xl mx-auto p-4 sm:p-6">
+        <div className="flex items-center justify-between mb-4 sm:mb-6">
+          <h2 className="text-lg sm:text-xl md:text-2xl">Tour Comparison ({tours.length})</h2>
           <Button variant="ghost" onClick={onClose}>
             <X className="w-5 h-5" />
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {tours.map((tour) => (
-            <Card key={tour.id} className="p-6 relative">
+            <Card key={tour.id} className="p-4 sm:p-6 relative">
               <Button
                 size="icon"
                 variant="ghost"
@@ -92,7 +92,7 @@ export function TourComparison({ tours, onRemove, onClose, onBook }: TourCompari
                 onClick={onBook}
                 className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white"
               >
-                Забронировать
+                Book Now
               </Button>
             </Card>
           ))}

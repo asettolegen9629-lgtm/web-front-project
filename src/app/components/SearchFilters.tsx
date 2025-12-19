@@ -4,7 +4,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface SearchFiltersProps {
   onFilterChange: (filters: any) => void;
@@ -17,8 +17,8 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
   const [duration, setDuration] = useState<string[]>([]);
   const [destination, setDestination] = useState<string[]>([]);
 
-  const destinations = ["Азия", "Европа", "Африка", "Америка", "Океания"];
-  const durations = ["3-5 дней", "5-7 дней", "7-10 дней", "10+ дней"];
+  const destinations = ["Asia", "Europe", "Africa", "America", "Oceania"];
+  const durations = ["3-5 days", "5-7 days", "7-10 days", "10+ days"];
   const priceRanges = [
     { label: "< $1000", value: [0, 1000] },
     { label: "$1000 - $2000", value: [1000, 2000] },
@@ -38,6 +38,16 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
     );
   };
 
+  // Apply filters automatically when they change (with debounce for search)
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      onFilterChange({ search, priceRange, duration, destination });
+    }, search ? 300 : 0); // Debounce search, apply other filters immediately
+    
+    return () => clearTimeout(timeoutId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search, priceRange, duration, destination]);
+
   const applyFilters = () => {
     onFilterChange({ search, priceRange, duration, destination });
     setIsOpen(false);
@@ -48,7 +58,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
     setPriceRange([0, 5000]);
     setDuration([]);
     setDestination([]);
-    onFilterChange({});
+    onFilterChange({ search: "", priceRange: [0, 5000], duration: [], destination: [] });
   };
 
   const activeFiltersCount = 
@@ -60,32 +70,35 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
   return (
     <div className="w-full">
       {/* Search Bar */}
-      <div className="flex gap-3 mb-6">
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="flex-1 relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <Search className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
           <Input
-            placeholder="Поиск туров, направлений..."
+            placeholder="Search tours, destinations..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-12 h-14 text-lg"
+            className="pl-10 sm:pl-12 h-12 sm:h-14 text-base sm:text-lg"
           />
         </div>
-        <Button
-          onClick={() => setIsOpen(!isOpen)}
-          className="h-14 px-6 bg-gradient-to-r from-cyan-500 to-blue-600 text-white"
-        >
-          <SlidersHorizontal className="w-5 h-5 mr-2" />
-          Фильтры
-          {activeFiltersCount > 0 && (
-            <Badge className="ml-2 bg-white text-cyan-600">{activeFiltersCount}</Badge>
-          )}
-        </Button>
-        <Button
-          onClick={applyFilters}
-          className="h-14 px-8 bg-gradient-to-r from-purple-500 to-pink-600 text-white"
-        >
-          Применить
-        </Button>
+        <div className="flex gap-2 sm:gap-3">
+          <Button
+            onClick={() => setIsOpen(!isOpen)}
+            className="h-12 sm:h-14 px-4 sm:px-6 bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm sm:text-base"
+          >
+            <SlidersHorizontal className="w-4 h-4 sm:w-5 sm:h-5 sm:mr-2" />
+            <span className="hidden sm:inline">Filters</span>
+            {activeFiltersCount > 0 && (
+              <Badge className="ml-2 bg-white text-cyan-600 text-xs">{activeFiltersCount}</Badge>
+            )}
+          </Button>
+          <Button
+            onClick={applyFilters}
+            className="h-12 sm:h-14 px-4 sm:px-8 bg-gradient-to-r from-purple-500 to-pink-600 text-white text-sm sm:text-base"
+          >
+            <span className="hidden sm:inline">Apply</span>
+            <span className="sm:hidden">Go</span>
+          </Button>
+        </div>
       </div>
 
       {/* Active Filters */}
@@ -97,7 +110,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
         >
           {search && (
             <Badge className="bg-cyan-100 text-cyan-700 px-3 py-1">
-              Поиск: {search}
+              Search: {search}
               <X className="w-3 h-3 ml-1 cursor-pointer" onClick={() => setSearch("")} />
             </Badge>
           )}
@@ -114,7 +127,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
             </Badge>
           ))}
           <Button variant="ghost" size="sm" onClick={clearFilters} className="text-red-500">
-            Очистить все
+            Clear all
           </Button>
         </motion.div>
       )}
@@ -126,13 +139,13 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
         >
-          <Card className="p-6 mb-6">
-            <div className="grid md:grid-cols-3 gap-8">
+          <Card className="p-4 sm:p-6 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {/* Price Range */}
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <DollarSign className="w-5 h-5 text-cyan-600" />
-                  <h3 className="text-lg">Цена</h3>
+                  <h3 className="text-lg">Price</h3>
                 </div>
                 <div className="space-y-2">
                   {priceRanges.map((range) => (
@@ -160,7 +173,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <Calendar className="w-5 h-5 text-cyan-600" />
-                  <h3 className="text-lg">Продолжительность</h3>
+                  <h3 className="text-lg">Duration</h3>
                 </div>
                 <div className="space-y-2">
                   {durations.map((dur) => (
@@ -184,7 +197,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <MapPin className="w-5 h-5 text-cyan-600" />
-                  <h3 className="text-lg">Направление</h3>
+                  <h3 className="text-lg">Destination</h3>
                 </div>
                 <div className="space-y-2">
                   {destinations.map((dest) => (

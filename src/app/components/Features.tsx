@@ -42,7 +42,7 @@ export function Features() {
           <h2 className="text-4xl md:text-5xl mb-4">
             Why Choose{" "}
             <span className="bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
-              Wanderlust
+              TravelLand
             </span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">

@@ -60,52 +60,52 @@ export function TourCard({
         >
           <Scale className="w-4 h-4" />
         </Button>
-        <div className="absolute bottom-4 left-4 right-4 text-white">
-          <h3 className="text-xl mb-2">{title}</h3>
-          <div className="flex items-center gap-1 text-sm">
-            <MapPin className="w-4 h-4" />
+        <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 text-white">
+          <h3 className="text-lg sm:text-xl mb-1 sm:mb-2">{title}</h3>
+          <div className="flex items-center gap-1 text-xs sm:text-sm">
+            <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
             <span>{location}</span>
           </div>
         </div>
       </div>
 
-      <div className="p-6">
-        <div className="flex items-center gap-1 mb-4">
+      <div className="p-4 sm:p-6">
+        <div className="flex items-center gap-1 mb-3 sm:mb-4">
           <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-          <span className="text-sm">{rating}</span>
-          <span className="text-sm text-gray-500">({reviews} reviews)</span>
+          <span className="text-xs sm:text-sm">{rating}</span>
+          <span className="text-xs sm:text-sm text-gray-500">({reviews} reviews)</span>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
-            <Calendar className="w-4 h-4" />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-600">
+            <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
             <span>{duration}</span>
           </div>
-          <div className="flex items-center gap-2 text-sm text-gray-600">
-            <Users className="w-4 h-4" />
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-600">
+            <Users className="w-3 h-3 sm:w-4 sm:h-4" />
             <span>{groupSize}</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-2">
           <div>
-            <span className="text-sm text-gray-500">From</span>
-            <div className="text-2xl bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+            <span className="text-xs sm:text-sm text-gray-500">From</span>
+            <div className="text-xl sm:text-2xl bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
               ${price}
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <Button
               onClick={() => onViewDetails(id)}
               variant="outline"
-              className="border-cyan-500 text-cyan-600 hover:bg-cyan-50"
+              className="border-cyan-500 text-cyan-600 hover:bg-cyan-50 text-xs sm:text-sm"
             >
-              Узнать больше
-              <ArrowRight className="w-4 h-4 ml-1" />
+              Learn More
+              <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1" />
             </Button>
             <Button
               onClick={onBook}
-              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white"
+              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-xs sm:text-sm"
             >
               Book Now
             </Button>

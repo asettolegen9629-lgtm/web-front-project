@@ -7,7 +7,7 @@ const testimonials = [
     location: "New York, USA",
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop",
     rating: 5,
-    text: "An absolutely incredible experience! The tour was well-organized, and our guide was knowledgeable and friendly. I'll definitely book with Wanderlust again!",
+    text: "An absolutely incredible experience! The tour was well-organized, and our guide was knowledgeable and friendly. I'll definitely book with TravelLand again!",
   },
   {
     name: "Marcus Chen",
@@ -21,7 +21,7 @@ const testimonials = [
     location: "London, UK",
     image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop",
     rating: 5,
-    text: "Wanderlust exceeded all my expectations. The personalized service and attention to detail made our trip truly special. Can't wait for the next adventure!",
+    text: "TravelLand exceeded all my expectations. The personalized service and attention to detail made our trip truly special. Can't wait for the next adventure!",
   },
 ];
 

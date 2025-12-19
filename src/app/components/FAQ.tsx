@@ -5,36 +5,36 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "Как забронировать тур?",
-    answer: "Выберите интересующий вас тур, нажмите кнопку 'Забронировать', заполните форму с вашими данными и выберите удобный способ оплаты. После подтверждения вы получите письмо с деталями бронирования.",
+    question: "How do I book a tour?",
+    answer: "Choose the tour you're interested in, click the 'Book Now' button, fill out the form with your details and select a convenient payment method. After confirmation, you'll receive an email with booking details.",
   },
   {
-    question: "Какие способы оплаты вы принимаете?",
-    answer: "Мы принимаем все основные кредитные карты (Visa, MasterCard, American Express), PayPal, банковские переводы и криптовалюту. Оплата полностью защищена SSL-шифрованием.",
+    question: "What payment methods do you accept?",
+    answer: "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, bank transfers and cryptocurrency. Payment is fully protected with SSL encryption.",
   },
   {
-    question: "Могу ли я отменить бронирование?",
-    answer: "Да, вы можете отменить бронирование бесплатно за 48 часов до начала тура. При отмене менее чем за 48 часов взимается штраф в размере 20% от стоимости тура.",
+    question: "Can I cancel my booking?",
+    answer: "Yes, you can cancel your booking free of charge 48 hours before the tour starts. Cancellations less than 48 hours in advance incur a 20% penalty of the tour cost.",
   },
   {
-    question: "Что включено в стоимость тура?",
-    answer: "В стоимость обычно включены: проживание, питание (согласно программе), трансферы, экскурсии с гидом, входные билеты в достопримечательности и страховка. Международные перелеты обычно не включены.",
+    question: "What's included in the tour price?",
+    answer: "The price usually includes: accommodation, meals (according to the program), transfers, guided tours, entrance tickets to attractions and insurance. International flights are usually not included.",
   },
   {
-    question: "Нужна ли виза для поездки?",
-    answer: "Визовые требования зависят от страны назначения и вашего гражданства. Мы предоставляем консультации по визовым вопросам и можем помочь с подготовкой документов.",
+    question: "Do I need a visa for the trip?",
+    answer: "Visa requirements depend on the destination country and your citizenship. We provide visa consultations and can help with document preparation.",
   },
   {
-    question: "Какой размер группы?",
-    answer: "Размер группы варьируется от 6 до 15 человек в зависимости от тура. Мы стараемся сохранять небольшие группы для более персонального опыта.",
+    question: "What's the group size?",
+    answer: "Group size varies from 6 to 15 people depending on the tour. We try to keep small groups for a more personal experience.",
   },
   {
-    question: "Предоставляете ли вы страховку?",
-    answer: "Да, базовая туристическая страховка включена в стоимость тура. Вы также можете приобрести расширенную страховку, покрывающую дополнительные риски.",
+    question: "Do you provide insurance?",
+    answer: "Yes, basic travel insurance is included in the tour price. You can also purchase extended insurance covering additional risks.",
   },
   {
-    question: "Как связаться с вами во время поездки?",
-    answer: "У вас будет прямой номер телефона гида и круглосуточная горячая линия поддержки. Мы также доступны через WhatsApp и Telegram.",
+    question: "How can I contact you during the trip?",
+    answer: "You'll have a direct phone number for your guide and a 24/7 support hotline. We're also available via WhatsApp and Telegram.",
   },
 ];
 
@@ -54,14 +54,14 @@ export function FAQ() {
           <div className="flex items-center justify-center gap-3 mb-4">
             <HelpCircle className="w-10 h-10 text-cyan-600" />
             <h2 className="text-4xl md:text-5xl">
-              Частые{" "}
+              Frequently{" "}
               <span className="bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
-                Вопросы
+                Asked Questions
               </span>
             </h2>
           </div>
           <p className="text-gray-600 text-lg">
-            Ответы на самые популярные вопросы о наших турах
+            Answers to the most popular questions about our tours
           </p>
         </motion.div>
 
@@ -116,20 +116,20 @@ export function FAQ() {
           className="mt-12 text-center"
         >
           <Card className="p-8 bg-gradient-to-br from-cyan-50 to-blue-50">
-            <h3 className="text-2xl mb-3">Не нашли ответ?</h3>
+            <h3 className="text-2xl mb-3">Didn't find an answer?</h3>
             <p className="text-gray-600 mb-6">
-              Наша служба поддержки готова помочь вам 24/7
+              Our support team is ready to help you 24/7
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a
-                href="mailto:support@worldtours.com"
+                href="mailto:support@travelland.com"
                 className="text-cyan-600 hover:text-cyan-700"
               >
-                support@worldtours.com
+                support@travelland.com
               </a>
               <span className="text-gray-400">|</span>
-              <a href="tel:+1234567890" className="text-cyan-600 hover:text-cyan-700">
-                +1 (234) 567-890
+              <a href="tel:87777777777" className="text-cyan-600 hover:text-cyan-700">
+                8 777 777 7777
               </a>
             </div>
           </Card>
