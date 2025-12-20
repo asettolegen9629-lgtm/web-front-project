@@ -57,7 +57,6 @@ export function PriceCalculator({ onBook }: PriceCalculatorProps) {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-8">
-          {/* Left - Controls */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -65,7 +64,6 @@ export function PriceCalculator({ onBook }: PriceCalculatorProps) {
             transition={{ duration: 0.6 }}
           >
             <Card className="p-4 sm:p-6 space-y-4 sm:space-y-6">
-              {/* Number of Travelers */}
               <div>
                 <label className="flex items-center gap-2 text-base sm:text-lg mb-2 sm:mb-3">
                   <Users className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-600" />
@@ -97,7 +95,6 @@ export function PriceCalculator({ onBook }: PriceCalculatorProps) {
                 </div>
               </div>
 
-              {/* Duration */}
               <div>
                 <label className="flex items-center gap-2 text-base sm:text-lg mb-2 sm:mb-3">
                   <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-600" />
@@ -129,7 +126,6 @@ export function PriceCalculator({ onBook }: PriceCalculatorProps) {
                 </div>
               </div>
 
-              {/* Hotel Type */}
               <div>
                 <label className="flex items-center gap-2 text-base sm:text-lg mb-2 sm:mb-3">
                   <Hotel className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-600" />
@@ -175,7 +171,6 @@ export function PriceCalculator({ onBook }: PriceCalculatorProps) {
                 </div>
               </div>
 
-              {/* Add-ons */}
               <div>
                 <label className="text-lg mb-3 block">Add-ons</label>
                 <div className="space-y-3">
@@ -247,7 +242,6 @@ export function PriceCalculator({ onBook }: PriceCalculatorProps) {
             </Card>
           </motion.div>
 
-          {/* Right - Summary */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}

@@ -50,7 +50,6 @@ export function LiveChat() {
 
   return (
     <>
-      {/* Chat Button */}
       <motion.div
         className="fixed bottom-28 sm:bottom-32 md:bottom-36 right-4 sm:right-8 z-40"
         initial={{ scale: 0 }}
@@ -75,7 +74,6 @@ export function LiveChat() {
         )}
       </motion.div>
 
-      {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -85,7 +83,6 @@ export function LiveChat() {
             className="fixed bottom-28 sm:bottom-44 md:bottom-48 right-4 sm:right-8 z-40 w-[calc(100vw-2rem)] sm:w-96 max-w-sm"
           >
             <Card className="shadow-2xl overflow-hidden">
-              {/* Header */}
               <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-4">
                 <div className="flex items-center gap-3">
                   <Avatar className="border-2 border-white bg-gradient-to-br from-cyan-400 to-blue-600">
@@ -101,7 +98,6 @@ export function LiveChat() {
                 </div>
               </div>
 
-              {/* Messages */}
               <div className="h-[60vh] sm:h-96 overflow-y-auto p-3 sm:p-4 bg-gray-50 space-y-4">
                 {messages.map((msg) => (
                   <div
@@ -128,7 +124,6 @@ export function LiveChat() {
                 ))}
               </div>
 
-              {/* Input */}
               <div className="p-4 bg-white border-t">
                 <div className="flex gap-2">
                   <Input

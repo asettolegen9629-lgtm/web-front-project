@@ -72,7 +72,7 @@ const tours = [
 export function AdminPanel({ onBack }: AdminPanelProps) {
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Sidebar */}
+      
       <div className="fixed left-0 top-0 h-full w-64 bg-gradient-to-b from-gray-900 to-gray-800 text-white p-6">
         <div className="flex items-center gap-2 mb-10">
           <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center">
@@ -116,9 +116,9 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
         </div>
       </div>
 
-      {/* Main Content */}
+      
       <div className="ml-64 p-8">
-        {/* Header */}
+        
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl mb-1">Dashboard</h1>
@@ -136,7 +136,7 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
           </div>
         </div>
 
-        {/* Stats Grid */}
+        
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {stats.map((stat, index) => {
             const Icon = stat.icon;
@@ -165,7 +165,7 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
           })}
         </div>
 
-        {/* Charts */}
+        
         <div className="grid lg:grid-cols-2 gap-6 mb-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -212,7 +212,7 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
           </motion.div>
         </div>
 
-        {/* Tabs for detailed data */}
+        
         <Tabs defaultValue="bookings" className="space-y-6">
           <TabsList>
             <TabsTrigger value="bookings">Recent Bookings</TabsTrigger>

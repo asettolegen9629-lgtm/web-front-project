@@ -788,7 +788,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
       <div className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] overflow-hidden">
         <motion.img
           key={selectedImage}
@@ -801,7 +800,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
         
-        {/* Back Button */}
         <Button
           onClick={onBack}
           variant="ghost"
@@ -811,7 +809,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
           <span className="hidden sm:inline">Back</span>
         </Button>
 
-        {/* Action Buttons */}
         <div className="absolute top-3 sm:top-4 md:top-6 right-3 sm:right-4 md:right-6 flex gap-2 sm:gap-3">
           <Button
             size="icon"
@@ -833,7 +830,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
           </Button>
         </div>
 
-        {/* Title Overlay */}
         <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8 text-white">
           <div className="max-w-7xl mx-auto">
             <motion.div
@@ -865,7 +861,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
         </div>
       </div>
 
-      {/* Gallery Thumbnails */}
       <div className="bg-black/90 py-3 sm:py-4">
         <div className="max-w-7xl mx-auto px-3 sm:px-4">
           <div className="flex gap-2 sm:gap-3 md:gap-4 overflow-x-auto pb-2">
@@ -890,12 +885,9 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-6 sm:py-8 md:py-12">
         <div className="grid lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-          {/* Left Column - Main Content */}
           <div className="lg:col-span-2 space-y-8">
-            {/* Description */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -905,7 +897,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
               <p className="text-gray-600 text-base sm:text-lg leading-relaxed">{tour.description}</p>
             </motion.div>
 
-            {/* Hotel Info */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -936,7 +927,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
               </Card>
             </motion.div>
 
-            {/* Tabs for detailed info */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -949,7 +939,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
                   <TabsTrigger value="highlights" className="text-xs sm:text-sm">Highlights</TabsTrigger>
                 </TabsList>
 
-                {/* Itinerary */}
                 <TabsContent value="itinerary" className="space-y-4">
                   {tour.itinerary.map((item: any, idx: number) => (
                     <Card key={idx} className="p-4 sm:p-6 hover:shadow-lg transition-shadow">
@@ -968,7 +957,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
                   ))}
                 </TabsContent>
 
-                {/* Included/Not Included */}
                 <TabsContent value="included">
                   <div className="grid md:grid-cols-2 gap-6">
                     <Card className="p-6">
@@ -1002,7 +990,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
                   </div>
                 </TabsContent>
 
-                {/* Highlights */}
                 <TabsContent value="highlights">
                   <div className="grid md:grid-cols-2 gap-4">
                     {tour.highlights.map((highlight: string, idx: number) => (
@@ -1019,7 +1006,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
             </motion.div>
           </div>
 
-          {/* Right Column - Booking Card */}
           <div className="lg:col-span-1">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -1073,7 +1059,6 @@ export function TourDetails({ tourId, onBack, onBook }: TourDetailsProps) {
                 </div>
               </Card>
 
-              {/* Features */}
               <Card className="p-4 sm:p-6 mt-4 sm:mt-6">
                 <h3 className="text-base sm:text-lg mb-3 sm:mb-4">Why Choose Us?</h3>
                 <div className="space-y-3">

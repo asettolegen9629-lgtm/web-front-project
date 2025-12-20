@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="bg-gray-900 text-white pt-8 sm:pt-12 md:pt-16 pb-6 sm:pb-8">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 md:gap-12 mb-8 sm:mb-12">
-          {/* Brand */}
+          
           <div>
             <div className="flex items-center gap-2 mb-4 sm:mb-6">
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center">
@@ -32,7 +32,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          
           <div>
             <h4 className="text-base sm:text-lg mb-4 sm:mb-6">Quick Links</h4>
             <ul className="space-y-2 sm:space-y-3">
@@ -44,7 +44,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support */}
+          
           <div>
             <h4 className="text-base sm:text-lg mb-4 sm:mb-6">Support</h4>
             <ul className="space-y-2 sm:space-y-3">
@@ -56,7 +56,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
+          
           <div>
             <h4 className="text-base sm:text-lg mb-4 sm:mb-6">Contact Us</h4>
             <ul className="space-y-3 sm:space-y-4">
@@ -76,7 +76,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        
         <div className="pt-6 sm:pt-8 border-t border-gray-800 text-center text-gray-400">
           <p className="text-xs sm:text-sm">&copy; 2025 TravelLand. All rights reserved. Made with ❤️ for travelers worldwide.</p>
         </div>

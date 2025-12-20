@@ -11,7 +11,7 @@ export function Newsletter() {
 
   return (
     <section className="py-24 bg-gradient-to-br from-cyan-600 via-blue-600 to-purple-600 relative overflow-hidden">
-      {/* Animated Background Elements */}
+      
       <div className="absolute inset-0 opacity-20">
         <div className="absolute top-10 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
         <div className="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>

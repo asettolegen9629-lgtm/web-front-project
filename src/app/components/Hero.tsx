@@ -13,7 +13,7 @@ export function Hero({ onBookNow }: HeroProps) {
   
   return (
     <div className="relative h-screen overflow-hidden">
-      {/* Background Image with Overlay */}
+      
       <div className="absolute inset-0">
         <img
           src="https://images.unsplash.com/photo-1714412192114-61dca8f15f68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cm9waWNhbCUyMGJlYWNoJTIwcGFyYWRpc2V8ZW58MXx8fHwxNzY1OTc4Nzc2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
@@ -23,9 +23,9 @@ export function Hero({ onBookNow }: HeroProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70"></div>
       </div>
 
-      {/* Content */}
+      
       <div className="relative h-full flex flex-col">
-        {/* Navigation */}
+        
         <motion.nav
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -54,7 +54,7 @@ export function Hero({ onBookNow }: HeroProps) {
           </Button>
         </motion.nav>
 
-        {/* Mobile Menu */}
+        
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -71,7 +71,7 @@ export function Hero({ onBookNow }: HeroProps) {
           </motion.div>
         )}
 
-        {/* Hero Content */}
+        
         <div className="flex-1 flex flex-col items-center justify-center px-4 text-center">
           <motion.div
             initial={{ y: 50, opacity: 0 }}
@@ -113,7 +113,7 @@ export function Hero({ onBookNow }: HeroProps) {
             </div>
           </motion.div>
 
-          {/* Stats */}
+          
           <motion.div
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

@@ -38,14 +38,12 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
     );
   };
 
-  // Apply filters automatically when they change (with debounce for search)
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       onFilterChange({ search, priceRange, duration, destination });
-    }, search ? 300 : 0); // Debounce search, apply other filters immediately
+    }, search ? 300 : 0);
     
     return () => clearTimeout(timeoutId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, priceRange, duration, destination]);
 
   const applyFilters = () => {
@@ -69,7 +67,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
 
   return (
     <div className="w-full">
-      {/* Search Bar */}
+      
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="flex-1 relative">
           <Search className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
@@ -101,7 +99,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
         </div>
       </div>
 
-      {/* Active Filters */}
+      
       {activeFiltersCount > 0 && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -132,7 +130,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
         </motion.div>
       )}
 
-      {/* Filter Panel */}
+      
       {isOpen && (
         <motion.div
           initial={{ opacity: 0, height: 0 }}
@@ -141,7 +139,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
         >
           <Card className="p-4 sm:p-6 mb-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-              {/* Price Range */}
+              
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <DollarSign className="w-5 h-5 text-cyan-600" />
@@ -169,7 +167,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
                 </div>
               </div>
 
-              {/* Duration */}
+              
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <Calendar className="w-5 h-5 text-cyan-600" />
@@ -193,7 +191,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
                 </div>
               </div>
 
-              {/* Destination */}
+              
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <MapPin className="w-5 h-5 text-cyan-600" />

@@ -275,7 +275,6 @@ export default function App() {
     <div className="min-h-screen bg-white">
       <Hero onBookNow={() => setBookingOpen(true)} />
       
-      {/* Demo Access Buttons - Floating */}
       <div className="fixed bottom-4 sm:bottom-8 right-4 sm:right-8 flex flex-col gap-2 sm:gap-3 z-50">
         <Button
           onClick={() => setCurrentView("user")}
@@ -295,7 +294,6 @@ export default function App() {
         </Button>
       </div>
       
-      {/* Tours Section */}
       <section id="tours" className="py-12 sm:py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6">
           <motion.div
@@ -389,7 +387,6 @@ export default function App() {
 
       <BookingDialog open={bookingOpen} onOpenChange={setBookingOpen} />
       
-      {/* Tour Comparison */}
       {comparisonTours.length > 0 && (
         <TourComparison
           tours={comparisonTours}
@@ -399,7 +396,6 @@ export default function App() {
         />
       )}
 
-      {/* Live Chat */}
       <LiveChat />
     </div>
   );

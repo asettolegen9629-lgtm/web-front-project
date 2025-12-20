@@ -47,7 +47,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
 
         <Card className="p-4 sm:p-6 md:p-8 overflow-hidden">
           <div className="relative w-full aspect-[2/1] sm:aspect-[2/1] bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 rounded-xl overflow-hidden border border-gray-200">
-            {/* Realistic World Map SVG Background */}
             <svg
               viewBox="0 0 1000 500"
               className="w-full h-full"
@@ -65,10 +64,8 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 </linearGradient>
               </defs>
               
-              {/* Ocean background */}
               <rect width="1000" height="500" fill="url(#oceanGradient)" />
               
-              {/* North America */}
               <path
                 d="M 120 80 L 180 60 L 250 70 L 300 90 L 320 120 L 310 150 L 280 180 L 250 200 L 220 210 L 180 200 L 150 180 L 130 150 L 120 120 Z"
                 fill="url(#landGradient)"
@@ -77,7 +74,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* South America */}
               <path
                 d="M 200 220 L 250 210 L 280 230 L 290 270 L 285 320 L 270 360 L 250 380 L 220 390 L 200 380 L 190 350 L 185 320 L 190 280 L 195 250 Z"
                 fill="url(#landGradient)"
@@ -86,7 +82,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* Europe */}
               <path
                 d="M 450 80 L 520 70 L 580 90 L 600 120 L 590 150 L 560 170 L 520 180 L 480 170 L 450 150 L 440 120 L 445 100 Z"
                 fill="url(#landGradient)"
@@ -95,7 +90,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* Africa */}
               <path
                 d="M 500 150 L 560 140 L 600 160 L 610 200 L 605 250 L 590 300 L 570 340 L 540 360 L 510 370 L 490 360 L 480 330 L 485 280 L 495 230 L 500 190 Z"
                 fill="url(#landGradient)"
@@ -104,7 +98,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* Asia */}
               <path
                 d="M 600 60 L 750 50 L 850 70 L 880 100 L 870 140 L 840 170 L 800 180 L 750 170 L 700 160 L 650 150 L 620 130 L 610 100 L 605 80 Z"
                 fill="url(#landGradient)"
@@ -113,7 +106,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* India subcontinent */}
               <path
                 d="M 680 180 L 720 170 L 740 190 L 735 220 L 720 240 L 700 250 L 680 245 L 670 230 L 675 210 Z"
                 fill="url(#landGradient)"
@@ -122,7 +114,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* Australia */}
               <path
                 d="M 750 320 L 820 310 L 850 330 L 860 360 L 850 380 L 820 390 L 790 385 L 770 370 L 755 350 L 750 330 Z"
                 fill="url(#landGradient)"
@@ -131,7 +122,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* Japan islands */}
               <path
                 d="M 820 140 L 840 135 L 850 150 L 845 165 L 835 170 L 825 165 L 820 155 Z"
                 fill="url(#landGradient)"
@@ -140,7 +130,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* Indonesia/Philippines */}
               <path
                 d="M 760 200 L 800 195 L 820 210 L 815 230 L 800 240 L 780 235 L 765 220 Z"
                 fill="url(#landGradient)"
@@ -149,7 +138,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 opacity="0.9"
               />
               
-              {/* Grid lines for realism */}
               <g opacity="0.1" stroke="#64748b" strokeWidth="0.5">
                 {Array.from({ length: 10 }).map((_, i) => (
                   <line key={`h-${i}`} x1="0" y1={i * 50} x2="1000" y2={i * 50} />
@@ -160,7 +148,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
               </g>
             </svg>
 
-            {/* Location Markers */}
             {locations.map((location, index) => (
               <motion.div
                 key={location.id}
@@ -171,7 +158,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                 style={{ left: `${location.x}%`, top: `${location.y}%` }}
                 onClick={() => onLocationClick(location.id)}
               >
-                {/* Pulse Effect - Multiple rings for more realistic effect */}
                 {[1, 2, 3].map((ring) => (
                   <motion.div
                     key={ring}
@@ -197,7 +183,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                   />
                 ))}
 
-                {/* Pin with shadow */}
                 <motion.div
                   whileHover={{ scale: 1.3, y: -5 }}
                   className={`relative z-10 w-12 h-12 rounded-full ${
@@ -210,7 +195,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
                   <MapPin className="w-6 h-6" fill="currentColor" />
                 </motion.div>
 
-                {/* Tooltip */}
                 <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
                   <Card className="p-3 shadow-xl whitespace-nowrap">
                     <div className="font-semibold mb-1">{location.name}</div>
@@ -225,7 +209,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
               </motion.div>
             ))}
 
-            {/* Legend */}
             <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 bg-white/95 backdrop-blur-sm p-2 sm:p-4 rounded-lg shadow-xl border border-gray-200">
               <div className="flex flex-col gap-1 sm:gap-2 text-xs sm:text-sm">
                 <div className="flex items-center gap-1 sm:gap-2">
@@ -240,7 +223,6 @@ export function InteractiveMap({ onLocationClick }: InteractiveMapProps) {
             </div>
           </div>
 
-          {/* Quick Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-4 sm:mt-6">
             <Card className="p-3 sm:p-4 text-center">
               <div className="text-2xl sm:text-3xl bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent mb-1">

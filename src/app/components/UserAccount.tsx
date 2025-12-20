@@ -66,7 +66,6 @@ const initialWishlist = [
 ];
 
 export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
-  // Load data from localStorage or use initial data
   const [userBookings] = useState(() => {
     const saved = localStorage.getItem("userBookings");
     return saved ? JSON.parse(saved) : initialBookings;
@@ -90,12 +89,10 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
   const [editFormData, setEditFormData] = useState(profileData);
   const [manageBookingId, setManageBookingId] = useState<string | null>(null);
 
-  // Save wishlist to localStorage when it changes
   useEffect(() => {
     localStorage.setItem("wishlist", JSON.stringify(wishlist));
   }, [wishlist]);
 
-  // Listen for changes in localStorage (from other components like TourDetails)
   useEffect(() => {
     const handleStorageChange = () => {
       const saved = localStorage.getItem("wishlist");
@@ -110,7 +107,6 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
 
     window.addEventListener("storage", handleStorageChange);
     window.addEventListener("wishlistUpdated", handleWishlistUpdate);
-    // Also check on focus in case of same-tab updates
     window.addEventListener("focus", handleStorageChange);
 
     return () => {
@@ -120,7 +116,6 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
     };
   }, []);
 
-  // Save profile to localStorage when it changes
   useEffect(() => {
     localStorage.setItem("userProfile", JSON.stringify(profileData));
   }, [profileData]);
@@ -166,7 +161,6 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
   const handleRemoveFromWishlist = (id: number) => {
     setWishlist((prev: typeof wishlist) => {
       const updated = prev.filter((item: any) => item.id !== id);
-      // Also remove from likedTours
       const likedTours = JSON.parse(localStorage.getItem("likedTours") || "[]");
       const updatedLiked = likedTours.filter((tourId: number) => tourId !== id);
       localStorage.setItem("likedTours", JSON.stringify(updatedLiked));
@@ -191,7 +185,6 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      {/* Header */}
       <div className="bg-gradient-to-r from-cyan-600 to-blue-600 text-white py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6">
           <div className="flex items-center justify-between mb-4 sm:mb-6">
@@ -230,7 +223,7 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
         </div>
       </div>
 
-      {/* Main Content */}
+      
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-6 sm:py-8 md:py-12">
         <Tabs defaultValue="bookings" className="space-y-6 sm:space-y-8">
           <TabsList className="grid w-full max-w-md grid-cols-3 text-xs sm:text-sm">
@@ -239,7 +232,6 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
             <TabsTrigger value="profile" className="text-xs sm:text-sm">Profile</TabsTrigger>
           </TabsList>
 
-          {/* Bookings Tab */}
           <TabsContent value="bookings" className="space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -319,7 +311,7 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
             </motion.div>
           </TabsContent>
 
-          {/* Wishlist Tab */}
+          
           <TabsContent value="wishlist" className="space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -375,7 +367,7 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
             </motion.div>
           </TabsContent>
 
-          {/* Profile Tab */}
+          
           <TabsContent value="profile" className="space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -444,7 +436,6 @@ export function UserAccount({ onBack, onViewTourDetails }: UserAccountProps) {
         </Tabs>
       </div>
 
-      {/* Edit Profile Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
